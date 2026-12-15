@@ -1,9 +1,9 @@
 class User:
-    """A person who uses the travel planner."""
+    
 
     def __init__(self, name, email):
-        self.name = name      # goes through the name setter below
-        self.email = email    # goes through the email setter below
+        self.name = name      
+        self.email = email 
 
     @property
     def name(self):
