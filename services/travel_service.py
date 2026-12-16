@@ -1,5 +1,8 @@
 from models.destination import Destination
 from models.package import Package
+from models.customer import Customer
+from models.admin import Admin
+from models.booking import Booking
 from storage.json_storage import load_all, save_all
 
 
@@ -68,6 +71,62 @@ class TravelService:
         if package.destination:
             package.destination.packages.remove(package)
         self.packages.remove(package)
+        self.save()
+
+    def email_taken(self, email):
+        email = email.strip().lower()
+        for person in self.customers + self.admins:
+            if person.email.lower() == email:
+                return True
+        return False
+
+    def add_customer(self, name, email):
+        if self.email_taken(email):
+            raise ValueError("A customer with that email already exists")
+        customer = Customer(name, email)
+        self.customers.append(customer)
+        self.save()
+        return customer
+
+    def find_customer(self, email):
+        email = email.strip().lower()
+        for customer in self.customers:
+            if customer.email.lower() == email:
+                return customer
+        return None
+
+    def add_admin(self, name, email, password):
+        if self.email_taken(email):
+            raise ValueError("A user with that email already exists")
+        admin = Admin(name, email, password)
+        self.admins.append(admin)
+        self.save()
+        return admin
+
+    def find_admin(self, email):
+        email = email.strip().lower()
+        for admin in self.admins:
+            if admin.email.lower() == email:
+                return admin
+        return None
+
+    def add_booking(self, customer, package, date):
+        booking = Booking(customer, package, date)
+        self.bookings.append(booking)
+        self.save()
+        return booking
+
+    def find_booking(self, booking_id):
+        for booking in self.bookings:
+            if booking.id == booking_id:
+                return booking
+        return None
+
+    def bookings_for_customer(self, customer):
+        return list(customer.bookings)
+
+    def update_booking_status(self, booking, status):
+        booking.status = status
         self.save()
 
     def delete_booking(self, booking):
