@@ -1,3 +1,4 @@
+
 import json
 
 
@@ -18,3 +19,18 @@ def read_json(name):
         return []
     except json.JSONDecodeError:
         return []
+
+
+def to_dicts(items):
+    result = []
+    for item in items:
+        result.append(item.to_dict())
+    return result
+
+
+def save_all(destinations, packages, customers, admins, bookings):
+    write_json("destinations", to_dicts(destinations))
+    write_json("packages", to_dicts(packages))
+    write_json("customers", to_dicts(customers))
+    write_json("admins", to_dicts(admins))
+    write_json("bookings", to_dicts(bookings))
