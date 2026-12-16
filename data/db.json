@@ -1,0 +1,24 @@
+{
+  "destinations": [
+    { "id": 1, "name": "Kenya", "region": "Africa", "description": "See the Great Migration in the Maasai Mara." },
+    { "id": 2, "name": "Bali", "region": "Asia", "description": "Volcano treks, waterfalls and temples." },
+    { "id": 3, "name": "Patagonia", "region": "South America", "description": "Glaciers and mountains for hikers." },
+    { "id": 4, "name": "Swiss Alps", "region": "Europe", "description": "Snowy peaks and scenic train rides." }
+  ],
+  "packages": [
+    { "id": 1, "name": "Maasai Mara Safari", "price": 1200, "destination_id": 1 },
+    { "id": 2, "name": "Diani Beach Escape", "price": 500, "destination_id": 1 },
+    { "id": 3, "name": "Bali Retreat", "price": 900, "destination_id": 2 },
+    { "id": 4, "name": "Patagonia Trek", "price": 1680, "destination_id": 3 },
+    { "id": 5, "name": "Alps Ski Week", "price": 2000, "destination_id": 4 }
+  ],
+  "customers": [
+    { "id": 1, "name": "Amina", "email": "amina@mail.com" }
+  ],
+  "admins": [
+    { "name": "Admin", "email": "admin@travel.com", "password": "admin123" }
+  ],
+  "bookings": [
+    { "id": 1, "customer_id": 1, "package_id": 1, "date": "2026-12-20", "status": "confirmed" }
+  ]
+}
