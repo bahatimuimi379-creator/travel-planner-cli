@@ -23,3 +23,10 @@ class Admin(User):
 
     def describe(self):
         return "Admin: " + super().describe()
+
+    def to_dict(self):
+        return {"name": self.name, "email": self.email, "password": self.password}
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["name"], data["email"], data["password"])

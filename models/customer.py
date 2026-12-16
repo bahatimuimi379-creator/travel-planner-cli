@@ -22,3 +22,10 @@ class Customer(User):
 
     def describe(self):
         return f"Customer #{self.id}: " + super().describe()
+
+    def to_dict(self):
+        return {"id": self.id, "name": self.name, "email": self.email}
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["name"], data["email"], data["id"])
