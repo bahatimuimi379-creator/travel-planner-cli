@@ -42,3 +42,18 @@ class Package:
     def describe(self):
         place = self.destination.name if self.destination else "no destination"
         return f"Package #{self.id}: {self.name} in {place}, ${self.price}"
+
+    def to_dict(self):
+        destination_id = None
+        if self.destination:
+            destination_id = self.destination.id
+        return {
+            "id": self.id,
+            "name": self.name,
+            "price": self.price,
+            "destination_id": destination_id,
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["name"], data["price"], data["id"])

@@ -1,3 +1,4 @@
+
 import re
 
 
@@ -45,3 +46,16 @@ class Booking:
 
     def describe(self):
         return f"Booking #{self.id}: {self.customer.name} booked {self.package.name} on {self.date} [{self.status}]"
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "customer_id": self.customer.id,
+            "package_id": self.package.id,
+            "date": self.date,
+            "status": self.status,
+        }
+
+    @classmethod
+    def from_dict(cls, data, customer, package):
+        return cls(customer, package, data["date"], data["status"], data["id"])

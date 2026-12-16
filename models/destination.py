@@ -44,3 +44,15 @@ class Destination:
 
     def describe(self):
         return f"Destination #{self.id}: {self.name} ({self.region})"
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "region": self.region,
+            "description": self.description,
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["name"], data["region"], data["description"], data["id"])
